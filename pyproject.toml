@@ -1,0 +1,33 @@
+# pyproject.toml
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "driftbox"
+dynamic = ["version"]
+description = "Share files across your local network from a clean, glass-style web page."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["segno>=1.6"]
+keywords = ["file-sharing", "lan", "local-network", "qr-code", "airdrop-alternative"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Environment :: Web Environment",
+  "Topic :: Communications :: File Sharing",
+]
+
+[project.scripts]
+driftbox = "driftbox.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "driftbox.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["driftbox*"]
+
+[tool.setuptools.package-data]
+driftbox = ["web/*", "web/fonts/*.woff2"]

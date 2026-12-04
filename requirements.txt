@@ -1,0 +1,2 @@
+# requirements.txt
+segno>=1.6

@@ -1,0 +1,37 @@
+# .github/workflows/ci.yml
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.12"]
+    env:
+      DRIFTBOX_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e .
+      - run: python -m compileall -q driftbox
+      - run: driftbox --version
+      - run: python -m unittest discover -s tests -v
+      - name: Start the server and request the page and API
+        shell: bash
+        run: |
+          python run.py --no-browser -p 8765 -d "$RUNNER_TEMP/driftbox" &
+          sleep 4
+          python - <<'PY'
+          import urllib.request as u
+          for path in ("/", "/assets/app.js", "/api/session", "/api/files"):
+              assert u.urlopen("http://127.0.0.1:8765" + path).status == 200, path
+          print("server ok")
+          PY

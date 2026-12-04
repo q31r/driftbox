@@ -1,0 +1,13 @@
+# .gitignore
+storage/
+__pycache__/
+.venv/
+*.pyc
+driftbox/web/fonts/*.woff2
+build/
+dist/
+*.egg-info/
+*.spec
+.DS_Store
+scripts/
+project_summary.txt
