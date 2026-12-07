@@ -1,7 +1,6 @@
 # Create a GitHub Release when a version tag is pushed (e.g. v1.3.0).
-# Desktop binaries are OS-specific; this workflow attaches a Windows build
-# from windows-latest. Build macOS/Linux on those machines and upload manually
-# if you need them for the same tag.
+# Runs smoke tests only — does not build desktop binaries.
+# Attach .exe / .app manually if you want assets on the release.
 
 name: Release
 
@@ -31,49 +30,36 @@ jobs:
         run: |
           python -m compileall -q driftbox
           python -m unittest discover -s tests -v
-
-  windows-exe:
-    name: Windows exe
-    needs: smoke
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Build
-        shell: bash
+      - name: Server smoke
+        env:
+          DRIFTBOX_OFFLINE: "1"
         run: |
-          python -m pip install -U pip
-          pip install -e .
-          pip install pyinstaller segno pillow
-          python build_desktop.py --skip-install --clean
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Driftbox-windows
-          path: dist/Driftbox.exe
+          python run.py --no-browser -p 8765 -d "$RUNNER_TEMP/driftbox" &
+          sleep 4
+          python - <<'PY'
+          import urllib.request as u
+          for path in ("/", "/assets/app.js", "/api/session", "/api/files"):
+              assert u.urlopen("http://127.0.0.1:8765" + path).status == 200, path
+          print("server ok")
+          PY
 
   release:
     name: GitHub Release
-    needs: [smoke, windows-exe]
+    needs: smoke
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: Driftbox-windows
-          path: dist
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: |
-            dist/Driftbox.exe
           body: |
-            Desktop panel, storage picker, and packaging for Driftbox.
+            See [CHANGELOG.md](https://github.com/q31r/driftbox/blob/main/CHANGELOG.md) for details.
 
-            - Windows: `Driftbox.exe` attached below
-            - macOS / Linux: build on that OS with `python build_desktop.py` (see docs/build_desktop.md)
+            Desktop binaries are **not** built by CI. On each OS:
 
-            Full notes: [CHANGELOG.md](https://github.com/q31r/driftbox/blob/main/CHANGELOG.md)
+            ```bash
+            python build_desktop.py --clean
+            ```
+
+            Docs: [build_desktop.md](https://github.com/q31r/driftbox/blob/main/docs/build_desktop.md)
