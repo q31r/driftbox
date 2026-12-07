@@ -1,4 +1,3 @@
-# .github/ISSUE_TEMPLATE/bug_report.md
 ---
 name: Bug report
 about: Something does not work
@@ -12,7 +11,8 @@ labels: bug
 **Setup**
 - OS and version:
 - Python version (`python --version`):
-- Browser / device you opened Driftbox on:
+- How you started Driftbox (`python run.py`, `--gui`, `.exe`, …):
+- Browser / device you opened the page on:
 - Using a VPN or hotspot? Which?
 
-**Terminal output** (remove anything private)
+**Terminal / Activity log** (remove anything private)

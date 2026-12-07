@@ -22,7 +22,14 @@ from .fonts import FONT_PATH, ensure_font
 from .network import Candidate, lan_candidates, qr_svg, qr_terminal
 from .storage import PREVIEWABLE, Storage, content_type, kind_of
 
-WEB_DIR = Path(__file__).resolve().parent / "web"
+
+def _bundle_dir() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS) / "driftbox"
+    return Path(__file__).resolve().parent
+
+
+WEB_DIR = _bundle_dir() / "web"
 PAGES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/assets/style.css": ("style.css", "text/css; charset=utf-8"),

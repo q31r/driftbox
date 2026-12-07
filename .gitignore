@@ -1,13 +1,19 @@
-# .gitignore
-storage/
 __pycache__/
-.venv/
-*.pyc
-driftbox/web/fonts/*.woff2
-build/
-dist/
+*.py[cod]
 *.egg-info/
+.eggs/
+dist/
+build/
 *.spec
+.venv/
+venv/
+.env
 .DS_Store
+Thumbs.db
+storage/
+.driftbox/
+*.part
 scripts/
-project-summary.txt
+.idea/
+.vscode/
+*.log

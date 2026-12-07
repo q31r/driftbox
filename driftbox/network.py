@@ -30,6 +30,9 @@ _VIRTUAL = re.compile(
 _REAL = re.compile(r"wi-?fi|wlan|wireless|\bwl\w+|\ben\d|\beth|ethernet|\blan\b", re.I)
 _IP4 = r"(\d{1,3}(?:\.\d{1,3}){3})"
 
+# Hide console windows when subprocess is used from a windowed app (Windows).
+_CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
 
 def _score(ip: str, iface: str | None) -> int | None:
     try:
@@ -74,10 +77,13 @@ def parse_ipconfig(text: str) -> list[tuple[str, str]]:
 
 def _run(*cmd: str) -> str:
     try:
-        out = subprocess.run(cmd, capture_output=True, timeout=4, check=False).stdout
+        kwargs: dict = dict(capture_output=True, timeout=4, check=False)
+        if os.name == "nt" and _CREATE_NO_WINDOW:
+            kwargs["creationflags"] = _CREATE_NO_WINDOW
+        out = subprocess.run(cmd, **kwargs).stdout
     except (OSError, subprocess.SubprocessError):
         return ""
-    return out.decode("utf-8", errors="ignore")
+    return out.decode(errors="replace")
 
 
 def _interface_addresses() -> list[tuple[str, str | None]]:

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting
+    url: https://github.com/q31r/driftbox/blob/main/docs/TROUBLESHOOTING.md
+    about: Common fixes (network, PIN, GUI, storage, builds) before opening an issue.
+  - name: Documentation
+    url: https://github.com/q31r/driftbox/blob/main/README.md
+    about: Install, flags, and desktop packaging overview.

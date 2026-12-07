@@ -2,12 +2,21 @@
 from __future__ import annotations
 
 import re
+import sys
 import urllib.request
 from pathlib import Path
 
-FONT_PATH = Path(__file__).resolve().parent / "web" / "fonts" / "PlusJakartaSans.woff2"
 CSS_URL = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+
+
+def _bundle_dir() -> Path:
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS) / "driftbox"
+    return Path(__file__).resolve().parent
+
+
+FONT_PATH = _bundle_dir() / "web" / "fonts" / "PlusJakartaSans.woff2"
 
 
 def parse_latin_url(css: str) -> str | None:

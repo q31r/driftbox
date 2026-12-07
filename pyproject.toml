@@ -1,33 +1,44 @@
 # pyproject.toml
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "driftbox"
-dynamic = ["version"]
-description = "Share files across your local network from a clean, glass-style web page."
+version = "1.3.0"
+description = "Share files across your local network from a clean web page or desktop window"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.9"
-dependencies = ["segno>=1.6"]
-keywords = ["file-sharing", "lan", "local-network", "qr-code", "airdrop-alternative"]
+authors = [{ name = "q31r" }]
+keywords = ["file-sharing", "local-network", "lan", "airdrop", "qr"]
 classifiers = [
-  "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
-  "Operating System :: OS Independent",
-  "Environment :: Web Environment",
-  "Topic :: Communications :: File Sharing",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: File Sharing",
+    "Environment :: Console",
+    "Environment :: Web Environment",
 ]
+dependencies = []
+
+[project.optional-dependencies]
+qr = ["segno>=1.6"]
+gui = []
 
 [project.scripts]
 driftbox = "driftbox.__main__:main"
 
-[tool.setuptools.dynamic]
-version = { attr = "driftbox.__version__" }
+[project.urls]
+Homepage = "https://github.com/q31r/driftbox"
+Repository = "https://github.com/q31r/driftbox"
+Issues = "https://github.com/q31r/driftbox/issues"
 
 [tool.setuptools.packages.find]
 include = ["driftbox*"]
 
 [tool.setuptools.package-data]
-driftbox = ["web/*", "web/fonts/*.woff2"]
+driftbox = ["web/*", "web/fonts/*"]

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Driftbox
+GenericName=File sharing
+Comment=Share files across your local network
+Exec=driftbox
+Icon=driftbox
+Terminal=false
+Categories=Network;FileTransfer;Utility;
+Keywords=files;share;lan;qr;airdrop;
+StartupNotify=true

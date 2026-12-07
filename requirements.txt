@@ -1,2 +1,3 @@
-# requirements.txt
+# Driftbox needs only the Python standard library at runtime.
+# Optional: pip install segno   → QR codes in the terminal and the desktop panel
 segno>=1.6
