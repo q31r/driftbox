@@ -159,13 +159,29 @@ h1 { margin: 22px 0 8px; font-size: clamp(1.45rem, 1.05rem + 1.5vw, 2rem); font-
 .hint { margin-top: 18px; font-size: .8rem; color: var(--ink-3); }
 
 /* ---------- upload queue ---------- */
-.queue { display: grid; gap: 10px; }
+.queue { display: grid; gap: 10px; min-width: 0; max-width: 100%; }
 .queue:empty { display: none; }
-.q-item { padding: 12px 16px 14px; border-radius: var(--r-md); border: 1px solid var(--edge); background: var(--glass-strong); animation: pop .25s ease-out; transition: opacity .4s, transform .4s; }
+.q-item {
+  padding: 12px 16px 14px; border-radius: var(--r-md); border: 1px solid var(--edge);
+  background: var(--glass-strong); animation: pop .25s ease-out; transition: opacity .4s, transform .4s;
+  min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden;
+}
 .q-item.leave { opacity: 0; transform: translateY(-6px); }
-.q-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: .86rem; }
-.q-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.q-meta { display: flex; gap: 12px; color: var(--ink-2); font-size: .8rem; white-space: nowrap; align-items: center; }
+.q-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: .86rem; min-width: 0; max-width: 100%;
+}
+.q-name {
+  flex: 1 1 0; min-width: 0; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.q-meta {
+  display: flex; gap: 8px; color: var(--ink-2); font-size: .8rem;
+  white-space: nowrap; align-items: center; flex: none; max-width: 55%;
+}
+.q-meta .q-pct, .q-meta .q-speed {
+  overflow: hidden; text-overflow: ellipsis; max-width: 9em;
+}
 .track { height: 6px; margin-top: 10px; border-radius: 6px; background: var(--edge); overflow: hidden; }
 .track i { display: block; height: 100%; width: 0; border-radius: 6px; background: var(--accent); transition: width .2s linear; }
 .q-item.running .track i { background: linear-gradient(90deg, var(--accent) 30%, #b9fff3 50%, var(--accent) 70%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
